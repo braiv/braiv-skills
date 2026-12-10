@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Scan tracked files for internal names listed in the INTERNAL_DENYLIST secret.
 #
-# INTERNAL_DENYLIST is newline-separated. Each line is matched as a fixed
+# INTERNAL_DENYLIST is newline-separated. Blank lines and lines starting
+# with '#' (comments) are ignored. Each other line is matched as a fixed
 # string, case-insensitively, against the tracked files. Only "file:line" is
 # printed for each hit; the patterns themselves are never printed. If
 # INTERNAL_DENYLIST is empty (for example on pull requests from forks, which
@@ -17,11 +18,16 @@ fi
 
 patterns="$(mktemp)"
 trap 'rm -f "$patterns"' EXIT
-# Normalise CRLF and drop blank lines. stderr is discarded so nothing about the
+# Normalise CRLF, and drop blank lines and comment lines (lines whose first
+# non-whitespace character is '#'). stderr is discarded so nothing about the
 # pattern file's contents can leak through an error message.
-printf '%s\n' "$INTERNAL_DENYLIST" | tr -d '\r' | grep -v '^[[:space:]]*$' > "$patterns" 2>/dev/null
+printf '%s\n' "$INTERNAL_DENYLIST" | tr -d '\r' | grep -v '^[[:space:]]*$' | grep -v '^[[:space:]]*#' > "$patterns" 2>/dev/null
 
 count="$(wc -l < "$patterns" | tr -d ' ')"
+if [ "$count" = "0" ]; then
+  echo "::warning::INTERNAL_DENYLIST has no patterns (only blank lines or comments); skipping the internal-name scan."
+  exit 0
+fi
 
 # -I skip binary, -i ignore case, -F fixed strings, -n line numbers,
 # -o print only the matched text (discarded below), -z NUL after the file name
