@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "braiv-skills",
+  "version": "0.1.0",
+  "description": "Agent skills that show assistants how to use Braiv for dubbing, voiceover and video workflows.",
+  "author": {
+    "name": "Braiv Tech Pty Ltd",
+    "email": "ben@braiv.co",
+    "url": "https://www.braiv.co"
+  },
+  "homepage": "https://www.braiv.co/mcp",
+  "repository": "https://github.com/braiv/braiv-skills",
+  "license": "MIT",
+  "keywords": ["braiv", "skills", "video", "dubbing", "voiceover", "mcp"]
+}

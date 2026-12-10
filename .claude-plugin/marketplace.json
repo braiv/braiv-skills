@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "braiv-skills",
+  "version": "0.1.0",
+  "description": "Agent skills for Braiv: AI dubbing, voiceover and video tools via the Braiv MCP server.",
+  "owner": {
+    "name": "Braiv",
+    "email": "ben@braiv.co",
+    "url": "https://www.braiv.co"
+  },
+  "plugins": [
+    {
+      "name": "braiv-skills",
+      "source": "./",
+      "description": "Agent skills that show assistants how to use Braiv for dubbing, voiceover and video workflows."
+    }
+  ]
+}
