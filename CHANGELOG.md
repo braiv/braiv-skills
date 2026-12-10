@@ -10,3 +10,4 @@ All notable changes to this repository are recorded here. The format follows [Ke
 - CI: frontmatter lint, gitleaks secret scan, internal-name denylist scan, manifest version check and link check.
 - Release workflow that checks a `vX.Y.Z` tag against the manifest version and creates a GitHub Release.
 - Contributing guide.
+- New skill: `talking-head-split-short`, which turns a talking-head video (portrait or landscape) plus its transcript into a 9:16 split-screen short with a HyperFrames animation on top and word-by-word captions.
