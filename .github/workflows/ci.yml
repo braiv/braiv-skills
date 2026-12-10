@@ -72,5 +72,6 @@ jobs:
         with:
           args: >-
             --verbose --no-progress
+            --exclude '^https://mcp\.braiv\.co/'
             './**/*.md'
           fail: true
